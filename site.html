@@ -244,7 +244,7 @@ document.addEventListener("click",function(e){
 });
 ["q","fl","fm","so"].forEach(function(id){$(id).addEventListener("input",renderList);$(id).addEventListener("change",renderList)});
 applyI();renderAll();
-fetch(STATS_URL||"stats.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S=j;renderAll()}).catch(function(){renderAll()});
+fetch((STATS_URL||"stats.json")+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S=j;renderAll()}).catch(function(){renderAll()});
 })();
 </script>
 </body>
