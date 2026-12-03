@@ -68,6 +68,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid
 <div class="tabs" id="tabs">
   <button data-t="list" class="on" data-i="t_list"></button>
   <button data-t="score" data-i="t_score"></button>
+  <button data-t="smart" data-i="t_smart"></button>
   <button data-t="paper" data-i="t_paper"></button>
   <button data-t="how" data-i="t_how"></button>
 </div>
@@ -85,6 +86,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid
 </div>
 
 <div id="p-score" style="display:none"><div id="score"></div></div>
+<div id="p-smart" style="display:none"><div id="smart"></div></div>
 <div id="p-paper" style="display:none"><div id="paper"></div></div>
 <div id="p-how" style="display:none">
   <div class="grid">
@@ -105,7 +107,7 @@ var STATS_URL="https://raw.githubusercontent.com/treytuai-data/treytuai-data/mai
 var D={
 en:{tag:"Safety first",passed:"Passed",watching:"Watching",cta:"Open Telegram bot",ph:"Search token or address...",
 h1:"Measure the rug risk before you buy.",hp:"TreytuAI scans Solana tokens for security, liquidity, holder distribution and momentum, and publishes how its own calls turned out. Free on Telegram.",
-t_list:"Safe list",t_score:"Scorecard",t_paper:"Paper trading",t_how:"How it works",
+t_list:"Safe list",t_smart:"Smart money",sm_h:"Top buyers",sm_s:"Wallets that bought the most in the tokens we scan, last 24 hours. Amounts are estimates.",sm_top:"Top 10 buying wallets",sm_feed:"Latest buys",sm_none:"No buys collected yet. The first scan runs a few minutes after the bot starts.",sm_note:"Information only. We have no proof these wallets are profitable or informed, and repeat buyers can be bots. Not a signal to buy.",sm_w:"Wallet",sm_u:"Bought",sm_t:"Tokens",sm_f:"Most in",sm_l:"Last",ago:"ago",bought:"bought",t_score:"Scorecard",t_paper:"Paper trading",t_how:"How it works",
 exp:"Experimental.",exp_t:"The safety score finds rug risks. The momentum rating is a short-term heuristic and has not proven it can predict price. Passing is not a guarantee.",
 f_pass:"Passed",f_watch:"+ Watching",f_all:"All",liq_any:"Any liquidity",mom_any:"Any momentum",mom_mid:"Momentum 40+",mom_strong:"Momentum 65+",s_score:"Sort: score",s_mom:"Sort: momentum",s_new:"Sort: newest",
 shown:"shown",none:"No tokens match. Data refreshes when the bot exports it.",notin:"Not in our recent scans. Analyze it free in Telegram:",analyze:"Analyze in Telegram",
@@ -120,7 +122,7 @@ lim:"Limits.",lim_t:"Scores are automated and can miss things. Liquidity can be 
 foot:"Automated analysis. Not financial advice.",updated:"Updated"},
 tr:{tag:"Once guvenlik",passed:"Gecti",watching:"Izlemede",cta:"Telegram botunu ac",ph:"Token veya adres ara...",
 h1:"Almadan once rug riskini olc.",hp:"TreytuAI, Solana tokenlarini guvenlik, likidite, sahip dagilimi ve momentum acisindan tarar ve kendi kararlarinin sonucunu yayinlar. Telegram'da ucretsiz.",
-t_list:"Guvenli liste",t_score:"Karne",t_paper:"Paper trade",t_how:"Nasil calisir",
+t_list:"Guvenli liste",t_smart:"Smart money",sm_h:"En cok alanlar",sm_s:"Taradigimiz tokenlarda son 24 saatte en cok alim yapan cuzdanlar. Tutarlar tahmindir.",sm_top:"En cok alan 10 cuzdan",sm_feed:"Son alimlar",sm_none:"Henuz alim toplanmadi. Ilk tarama bot basladiktan birkac dakika sonra calisir.",sm_note:"Sadece bilgi. Bu cuzdanlarin karli ya da bilgili oldugunu kanitlayan verimiz yok, tekrar eden alicilar bot olabilir. Alim sinyali degildir.",sm_w:"Cuzdan",sm_u:"Alim",sm_t:"Token",sm_f:"En cok",sm_l:"Son",ago:"once",bought:"aldi",t_score:"Karne",t_paper:"Paper trade",t_how:"Nasil calisir",
 exp:"Deneysel.",exp_t:"Guvenlik skoru rug risklerini bulur. Momentum puani kisa vadeli bir sezgisel olcudur ve fiyati ongorebildigini kanitlamamistir. Gecmek garanti degildir.",
 f_pass:"Gecti",f_watch:"+ Izlemede",f_all:"Hepsi",liq_any:"Her likidite",mom_any:"Her momentum",mom_mid:"Momentum 40+",mom_strong:"Momentum 65+",s_score:"Sirala: skor",s_mom:"Sirala: momentum",s_new:"Sirala: en yeni",
 shown:"gosteriliyor",none:"Uyan token yok. Veri bot disari aktardiginda guncellenir.",notin:"Son taramalarimizda yok. Telegram'da ucretsiz analiz et:",analyze:"Telegram'da analiz et",
@@ -175,6 +177,15 @@ function renderList(){
       '<div class="rd"><div class="dg">'+dcell("Vol 24h",r.vol!=null?usd(r.vol):null)+dcell("Top10",r.top10!=null?Math.round(r.top10)+"%":null)+dcell(T("liq"),usd(r.liq))+dcell(T("age"),age(r.age_h))+dcell(T("mom"),r.mom)+dcell(lang==="tr"?"Skor":"Score",r.score)+'</div><b>'+T("flags")+'</b>'+f+'<a class="btn" target="_blank" rel="noopener" href="https://t.me/TreytuAiBot">'+T("analyze")+'</a> <button type="button" class="chip" data-copy="'+esc(r.mint)+'">'+T("copy")+'</button></div></div>'}).join("");
 }
 function dcell(k,v){return v==null||v==="-"?"":'<div class="dc"><span>'+k+'</span><b>'+v+'</b></div>'}
+function tago(ts){var m=Math.max(0,Math.round((Date.now()/1000-ts)/60));if(m<60)return m+(lang==="tr"?" dk ":" min ")+T("ago");var hh=Math.floor(m/60);return hh+(lang==="tr"?" sa ":" h ")+T("ago")}
+function renderSmart(){
+  var el=$("smart"),B=S&&S.buyers,h='<h2>'+T("sm_h")+'</h2><p class="m">'+T("sm_s")+'</p>';
+  if(!B||!B.top||!B.top.length){el.innerHTML=h+'<div class="card empty">'+T("sm_none")+'</div><p class="note" style="margin-top:12px">'+T("sm_note")+'</p>';return}
+  h+='<h2>'+T("sm_top")+'</h2><div class="card tbl"><table><tr><th>#</th><th>'+T("sm_w")+'</th><th>'+T("sm_u")+'</th><th>'+T("sm_t")+'</th><th>'+T("sm_f")+'</th><th>'+T("sm_l")+'</th></tr>'+
+   B.top.map(function(a,i){return'<tr><td>'+(i+1)+'</td><td><a target="_blank" rel="noopener" href="https://solscan.io/account/'+esc(a.full)+'">'+esc(a.w)+'</a></td><td>'+usd(a.usd)+'</td><td>'+a.ntok+'</td><td>'+esc(a.fav)+'</td><td>'+tago(a.last)+'</td></tr>'}).join("")+'</table></div>';
+  h+='<h2>'+T("sm_feed")+'</h2><div class="card tbl"><table>'+
+   (B.feed||[]).map(function(b){return'<tr><td>'+tago(b.ts)+'</td><td>'+esc(b.w)+'</td><td>'+esc(b.sym)+'</td><td>'+T("bought")+' '+usd(b.usd)+'</td></tr>'}).join("")+'</table></div>';
+  h+='<p class="note" style="margin-top:12px">'+T("sm_note")+'</p>';el.innerHTML=h}
 function pct(v){return v==null?"-":(v>0?"+":"")+v+"%"}
 function renderScore(){
   var el=$("score"),h='<h2>'+T("sc_h")+'</h2><p class="m">'+T("sc_s")+'</p>',any=false;
@@ -202,8 +213,8 @@ function renderPaper(){
 function renderAll(){
   var c=S&&S.counts24||{};$("cp").textContent=c.LISTED==null?"-":c.LISTED;$("cw").textContent=c.WATCH==null?"-":c.WATCH;
   $("upd").textContent=S&&S.updated?T("updated")+": "+S.updated:"";
-  renderList();renderScore();renderPaper()}
-function show(t){tab=t;["list","score","paper","how"].forEach(function(k){$("p-"+k).style.display=k===t?"block":"none"});
+  renderList();renderScore();renderSmart();renderPaper()}
+function show(t){tab=t;["list","score","smart","paper","how"].forEach(function(k){$("p-"+k).style.display=k===t?"block":"none"});
   document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)})}
 document.addEventListener("click",function(e){
   var t=e.target;
