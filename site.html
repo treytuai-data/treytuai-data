@@ -204,7 +204,7 @@ function renderOpp(){
     if(!rows.length){h+='<div class="card empty">'+T("op_none")+'</div>';return}
     h+='<div class="card tbl"><table>'+rows.map(function(r){
       var st=r.steve||{},ex="";
-      if(c==="STRONG"&&r.steve){ex='<tr><td colspan="5" class="m" style="font-size:12px;border-top:0;padding-top:0">'+(st.sm_signal?T("op_sm")+': '+esc(st.sm_signal)+' · ':"")+(st.rt_verdict?T("op_cost")+': '+esc(st.rt_verdict)+' · ':"")+(st.integrity?T("op_px")+': '+esc(st.integrity):"")+'</td></tr>'}
+      if(c==="STRONG"&&r.steve){ex='<tr><td colspan="5" class="m" style="font-size:12px;border-top:0;padding-top:0">'+(st.sm_signal?T("op_sm")+': '+esc(st.sm_signal)+' · ':"")+(st.rt_verdict?T("op_cost")+': '+esc(st.rt_verdict)+' · ':"")+(st.integrity?T("op_px")+': '+esc(st.integrity):"")+(st.imp&&st.imp!=="LOW"?' · Copycat: '+esc(st.imp):"")+'</td></tr>'}
       return'<tr><td><b>'+esc(r.sym)+'</b><div class="m" style="font-size:12px">'+short(r.mint)+'</div></td><td><span class="sc" style="color:'+scol(r.score)+'">'+r.score+'</span></td><td><span class="m">Mom</span> <b>'+(r.mom==null?"-":r.mom)+'</b></td><td>'+usd(r.liq)+'</td><td style="white-space:nowrap">'+tago(r.ts).replace(" ago","").replace(" once","")+'</td></tr>'+ex}).join("")+'</table></div>'});
   var oc=S&&S.opp_score||{};
   if(Object.keys(oc).length){
