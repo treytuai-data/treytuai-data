@@ -140,6 +140,16 @@ h2 .cnt{display:inline-block;font-size:13px;background:var(--brand);color:var(--
 #paper td a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--mute)}#paper td a:hover{color:var(--brand);border-color:var(--brand)}
 #paper table td{white-space:nowrap}
 @media(max-width:720px){.pk{grid-template-columns:repeat(2,1fr)}.pk-main{grid-column:span 2;grid-row:auto}.pk-main .stat{font-size:34px}svg.eq{height:180px}}
+/* ---- firsat kendi analiz ---- */
+#opp tr.lcr td{border-top:0;padding-top:0;padding-bottom:12px}
+#opp tr:has(+tr.lcr) td{border-bottom:0}
+.lc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px 6px 0 0;white-space:nowrap}
+.lc i{font-style:normal;font-weight:600;color:var(--mute)}
+.lc.good{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.lc.mid{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.lc.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.lc.dim{color:var(--mute);font-weight:600;border-style:dashed}
+.lc.veto{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line));cursor:help}
 </style>
 </head>
 <body>
@@ -336,6 +346,30 @@ function renderSmart(){
   h+='<p class="note">'+T("sm_rt")+'</p><h2>'+T("sm_feed")+'</h2><div class="card tbl"><table>'+
    (B.feed||[]).map(function(b){return'<tr><td>'+tago(b.ts)+'</td><td>'+esc(b.w)+'</td><td>'+esc(b.sym)+'</td><td>'+T("bought")+' '+usd(b.usd)+'</td></tr>'}).join("")+'</table></div>';
   h+='<p class="note" style="margin-top:12px">'+T("sm_note")+'</p>';el.innerHTML=h}
+
+var LCX={en:{lc_cost:"Round-trip",lc_org:"Organic",lc_flow:"Flow",lc_whale:"Whales",lc_px:"Price",lc_buyers:"Net buyers 1h",lc_none:"Own analysis pending",lc_veto:"Bot would skip",
+ lc_ok:"OK",lc_sus:"Suspect",lc_bad:"Untrustworthy",lc_INFLOW:"Inflow",lc_OUTFLOW:"Outflow",lc_FLAT:"Flat",lc_TURNING_UP:"Turning up",lc_TURNING_DOWN:"Turning down",
+ lc_HOLDING:"Holding",lc_MIXED:"Mixed",lc_DISTRIBUTION:"Selling",lc_EXHAUSTED:"buying exhausted",lc_SLOWING:"slowing",lc_ACTIVE:"active",lc_noexit:"Can't sell",lc_noentry:"Can't buy",
+ lc_leg:"Own analysis (Jupiter + on-chain trades): round-trip cost of a $500 buy+sell, Jupiter organic score (0-100, higher = less bot volume), buy/sell flow, what the biggest buyers did, price consistency across pools. ⛔ = the bot's own filter would not buy it."},
+tr:{lc_cost:"Al-sat maliyeti",lc_org:"Organik",lc_flow:"Akış",lc_whale:"Balinalar",lc_px:"Fiyat",lc_buyers:"Net alıcı 1s",lc_none:"Kendi analiz bekleniyor",lc_veto:"Bot almaz",
+ lc_ok:"Tutarlı",lc_sus:"Şüpheli",lc_bad:"Güvenilmez",lc_INFLOW:"Giriş",lc_OUTFLOW:"Çıkış",lc_FLAT:"Yatay",lc_TURNING_UP:"Yukarı dönüyor",lc_TURNING_DOWN:"Aşağı dönüyor",
+ lc_HOLDING:"Tutuyor",lc_MIXED:"Karışık",lc_DISTRIBUTION:"Satıyor",lc_EXHAUSTED:"alım tükendi",lc_SLOWING:"yavaşlıyor",lc_ACTIVE:"canlı",lc_noexit:"Satılamıyor",lc_noentry:"Alınamıyor",
+ lc_leg:"Kendi analizimiz (Jupiter + zincir üstü işlemler): 500$ al-sat gidiş-dönüş maliyeti, Jupiter organik skoru (0-100, yüksek = daha az bot hacmi), alış/satış akışı, en büyük alıcıların ne yaptığı, havuzlar arası fiyat tutarlılığı. ⛔ = botun kendi filtresi bunu almazdı."}};
+(function(){for(var L in LCX)for(var k in LCX[L])D[L][k]=LCX[L][k]})();
+function chip(k,v,c){return'<span class="lc '+(c||"")+'"><i>'+k+'</i>'+v+'</span>'}
+function locRow(l){
+  if(!l)return'<tr class="lcr"><td colspan="5"><span class="lc dim">'+T("lc_none")+'</span></td></tr>';
+  var o=[];
+  if(l.rv==="NO_EXIT"||l.rv==="NO_ENTRY")o.push(chip(T("lc_cost"),T(l.rv==="NO_EXIT"?"lc_noexit":"lc_noentry"),"bad"));
+  else if(l.rt!=null)o.push(chip(T("lc_cost"),"%"+l.rt,l.rt<=3?"good":l.rt<=8?"mid":"bad"));
+  if(l.org!=null)o.push(chip(T("lc_org"),l.org+"/100",l.org>=60?"good":l.org>=30?"mid":"bad"));
+  if(l.fi)o.push(chip(T("lc_flow"),T("lc_"+l.fi)+(l.ex?" · "+T("lc_"+l.ex):""),(l.fi==="INFLOW"||l.fi==="TURNING_UP")?"good":(l.fi==="OUTFLOW"||l.fi==="TURNING_DOWN")?"bad":""));
+  if(l.wf)o.push(chip(T("lc_whale"),T("lc_"+l.wf),l.wf==="HOLDING"?"good":l.wf==="DISTRIBUTION"?"bad":"mid"));
+  if(l.it)o.push(chip(T("lc_px"),T(l.it==="OK"?"lc_ok":l.it==="SUSPECT"?"lc_sus":"lc_bad"),l.it==="OK"?"good":l.it==="SUSPECT"?"mid":"bad"));
+  if(l.nb!=null)o.push(chip(T("lc_buyers"),(l.nb>0?"+":"")+l.nb,l.nb>0?"good":l.nb<0?"bad":""));
+  if(l.imp==="HIGH"||l.imp==="MEDIUM")o.push(chip("Copycat",l.imp,"bad"));
+  if(l.veto)o.push('<span class="lc veto" title="'+esc(l.veto)+'">⛔ '+T("lc_veto")+'</span>');
+  return'<tr class="lcr"><td colspan="5">'+o.join("")+'</td></tr>'}
 function renderOpp(){
   var el=$("opp"),h='<h2>'+T("op_h")+'</h2><p class="m">'+T("op_s")+'</p>',L=(S&&S.list)||[];
   ["STRONG","MID","WEAK"].forEach(function(c){
@@ -345,12 +379,12 @@ function renderOpp(){
     h+='<div class="card tbl"><table>'+rows.map(function(r){
       var st=r.steve||{},ex="";
       if(c==="STRONG"&&r.steve){ex='<tr><td colspan="5" class="m" style="font-size:12px;border-top:0;padding-top:0">'+(st.sm_signal?T("op_sm")+': '+esc(st.sm_signal)+' · ':"")+(st.rt_verdict?T("op_cost")+': '+esc(st.rt_verdict)+' · ':"")+(st.integrity?T("op_px")+': '+esc(st.integrity):"")+(st.imp&&st.imp!=="LOW"?' · Copycat: '+esc(st.imp):"")+'</td></tr>'}
-      return'<tr><td><a href="#" class="go" data-go="'+esc(r.mint)+'"><b>'+esc(r.sym)+'</b></a><div class="m" style="font-size:12px">'+short(r.mint)+'</div></td><td><span class="sc" style="color:'+scol(r.score)+'">'+r.score+'</span></td><td><span class="m">Mom</span> <b>'+(r.mom==null?"-":r.mom)+'</b></td><td>'+usd(r.liq)+'</td><td style="white-space:nowrap">'+tago(r.ts).replace(" ago","").replace(" once","")+'</td></tr>'+ex}).join("")+'</table></div>'});
+      return'<tr><td><a href="#" class="go" data-go="'+esc(r.mint)+'"><b>'+esc(r.sym)+'</b></a><div class="m" style="font-size:12px">'+short(r.mint)+'</div></td><td><span class="sc" style="color:'+scol(r.score)+'">'+r.score+'</span></td><td><span class="m">Mom</span> <b>'+(r.mom==null?"-":r.mom)+'</b></td><td>'+usd(r.liq)+'</td><td style="white-space:nowrap">'+tago(r.ts).replace(" ago","").replace(" once","")+'</td></tr>'+locRow(r.loc)+ex}).join("")+'</table></div>'});
   var oc=S&&S.opp_score||{};
   if(Object.keys(oc).length){
     h+='<h2>'+T("op_sc")+'</h2><div class="card tbl"><table><tr><th></th><th>'+T("op_n")+'</th><th>'+T("sc_dead")+'</th><th>'+T("sc_crash").replace(/ \(.*\)/,"")+'</th><th>'+T("sc_med")+'</th></tr>'+
      ["STRONG","MID","WEAK"].map(function(c){var o=oc[c];if(!o)return"";return'<tr><td>'+T("op_"+c)+'</td><td>'+o.n+(o.n<30?" *":"")+'</td><td>'+o.dead+'%</td><td>'+o.crash+'%</td><td>'+pct(o.med)+'</td></tr>'}).join("")+'</table></div><p class="note">* n&lt;30</p>'}
-  h+='<p class="note" style="margin-top:12px">'+T("op_note")+'</p>';el.innerHTML=h}
+  h+='<p class="note" style="margin-top:12px">'+T("lc_leg")+'</p><p class="note" style="margin-top:8px">'+T("op_note")+'</p>';el.innerHTML=h}
 function pct(v){return v==null?"-":(v>0?"+":"")+v+"%"}
 function renderScore(){
   var el=$("score"),h='<h2>'+T("sc_h")+'</h2><p class="m">'+T("sc_s")+'</p>',any=false;
