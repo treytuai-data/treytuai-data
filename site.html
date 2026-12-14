@@ -264,7 +264,7 @@ function renderList(){
   box.innerHTML=rows.slice(0,100).map(function(r,i){
     var f=(r.flags&&r.flags.length)?"<ul>"+r.flags.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":"<div>"+T("noflags")+"</div>";
     return '<div class="row v-'+r.status+'" data-i2="'+i+'" data-m="'+esc(r.mint)+'"><div class="rh"><div class="who"><div class="sym">'+esc(r.sym)+'</div><div class="sub">'+short(r.mint)+'</div></div>'+
-      '<span class="ring" style="--p:'+(+r.score||0)+';--c:'+scol(r.score)+'"><b>'+r.score+'</b></span>'+
+      '<span class="ring" style="--p:'+(+curScore(r)||0)+';--c:'+scol(curScore(r))+'"><b>'+curScore(r)+'</b></span>'+
       '<span class="stamp s-'+r.status+'">'+esc(stName(r.status))+'</span>'+
       '<div class="fig"><span>'+T("mom")+'<b>'+(r.mom==null?"-":r.mom)+'</b></span><span>'+T("liq")+'<b>'+usd(r.liq)+'</b></span>'+(r.mcap?'<span>'+T("mcap")+'<b>'+usd(r.mcap)+'</b></span>':'')+'<span>'+T("age")+'<b>'+age(r.age_h)+'</b></span></div></div>'+
       '<div class="rd"><div class="subt" role="tablist"><button type="button" class="on" data-sub="ov">'+T("sb_ov")+'</button><button type="button" data-sub="wh">'+T("sb_wh")+'</button><button type="button" data-sub="dp">'+T("sb_dp")+'</button><button type="button" data-sub="ch">'+T("sb_ch")+'</button></div>'+
@@ -389,14 +389,14 @@ document.addEventListener("click",function(e){
 });
 /* ---- Token paneli (premium): Ozet / X-Ray / Whale Intel / Derin Analiz / Tam Rapor / Grafik ---- */
 var TKX={en:{tk_ov:"Overview",tk_xr:"X-Ray",tk_wh:"Whale Intel",tk_dp:"Deep Analysis",tk_rp:"Full Report",tk_ch:"Chart",
-tk_price:"Price",tk_vol:"Volume 24h",tk_top10:"Top 10 holders",tk_close:"Close",tk_share:"Copy link",tk_copied:"Copied",
+tk_price:"Price",tk_vol:"Volume 24h",tk_top10:"Top 10",tk_close:"Close",tk_share:"Copy link",tk_copied:"Copied",
 tk_sec:"Security",tk_mkt:"Market",tk_fir:"Momentum",tk_total:"Safety score",tk_lost:"Where points were lost",tk_full:"Full marks on every check.",
 tk_xr_s:"How the score is built: every check, the points it earned and the maximum.",tk_xr_none:"Score breakdown is being prepared for this token.",
 tk_rp_load:"Loading report...",tk_rp_none:"Full report is being prepared. The bot writes it during its deep scan, usually within a few hours.",
 tk_rp_note:"The bot's complete report (Turkish, as sent on Telegram). Automated data, not financial advice.",tk_rp_copy:"Copy report",
 tk_open:"Open",tk_solscan:"Solscan",tk_dex:"DexScreener",tk_seen:"Last scan",tk_verdict:"Verdict"},
 tr:{tk_ov:"Özet",tk_xr:"X-Ray",tk_wh:"Whale Intel",tk_dp:"Derin Analiz",tk_rp:"Tam Rapor",tk_ch:"Grafik",
-tk_price:"Fiyat",tk_vol:"Hacim 24s",tk_top10:"İlk 10 holder",tk_close:"Kapat",tk_share:"Linki kopyala",tk_copied:"Kopyalandı",
+tk_price:"Fiyat",tk_vol:"Hacim 24s",tk_top10:"İlk 10",tk_close:"Kapat",tk_share:"Linki kopyala",tk_copied:"Kopyalandı",
 tk_sec:"Güvenlik",tk_mkt:"Piyasa",tk_fir:"Momentum",tk_total:"Güvenlik skoru",tk_lost:"Puan kaybettiren kontroller",tk_full:"Tüm kontrollerden tam puan.",
 tk_xr_s:"Skor nasıl oluştu: her kontrol, aldığı puan ve en yüksek puan.",tk_xr_none:"Bu token için puan dökümü hazırlanıyor.",
 tk_rp_load:"Rapor yükleniyor...",tk_rp_none:"Tam rapor hazırlanıyor. Bot bunu derin taramada yazar, genelde birkaç saat içinde.",
@@ -406,6 +406,7 @@ tk_open:"Aç",tk_solscan:"Solscan",tk_dex:"DexScreener",tk_seen:"Son tarama",tk_
 var REP=null,REP_ST=0,TK=null,TKT="ov";
 function fmtPrice(p){if(p==null||!isFinite(p))return"-";if(p>=1)return"$"+(+p).toFixed(p>=100?2:4);
   var s=(+p).toPrecision(4);if(s.indexOf("e")>0)s=(+p).toFixed(12).replace(/0+$/,"");return"$"+s}
+function curScore(r){var d=r.dt;if(d&&d.sec&&d.mkt&&(d.ts||0)>=(r.ts||0)){var a=sum2(d.sec),b=sum2(d.mkt);if(a[1]+b[1]===100)return a[0]+b[0]}return r.score}
 function sum2(o){var g=0,m=0;for(var k in (o||{})){g+=+o[k][0]||0;m+=+o[k][1]||0}return[g,m]}
 function ring(v,size){v=+v||0;return'<span class="ring big" style="--p:'+v+';--c:'+scol(v)+'"><b>'+v+'</b></span>'}
 function catCard(name,o){var s=sum2(o);if(!s[1])return"";var p=Math.round(s[0]/s[1]*100);
@@ -430,7 +431,7 @@ function repPane(r){
   return'<p class="m">'+T("tk_rp_note")+' · '+T("tk_seen")+': '+tago(x.ts)+'</p><div class="rpbar"><button type="button" class="chip" data-copyrep="1">'+T("tk_rp_copy")+'</button></div><pre class="rp">'+esc(x.tr)+'</pre>'}
 function tkBody(){if(!TK)return;var r=TK,b=$("tk-body"),h="";
   if(TKT==="ov")h=ovPane(r);else if(TKT==="xr")h=xrayPane(r);else if(TKT==="wh")h=whalePane(r);
-  else if(TKT==="dp")h=deepPane(r);else if(TKT==="rp")h=repPane(r);
+  else if(TKT==="dp")h=deepPane(r.dt?{mint:r.mint,dt:Object.assign({},r.dt,{sec:null,mkt:null,fir:null})}:r);else if(TKT==="rp")h=repPane(r);
   else if(TKT==="ch")h='<div class="chartbox tall" data-mint="'+esc(r.mint)+'"></div><p class="m">'+T("ch_note")+' <a target="_blank" rel="noopener" href="https://dexscreener.com/solana/'+encodeURIComponent(r.mint)+'">DexScreener</a></p>';
   b.innerHTML='<div class="tk-fade">'+h+'</div>';
   if(TKT==="ch")loadChart(b.querySelector(".chartbox"));
@@ -438,10 +439,10 @@ function tkBody(){if(!TK)return;var r=TK,b=$("tk-body"),h="";
 function tkFind(m){var L=(S&&S.list)||[];for(var i=0;i<L.length;i++)if(L[i].mint===m)return L[i];return null}
 function openToken(m,tabk){var r=tkFind(m);if(!r)return false;TK=r;TKT=tabk||"ov";
   var fav=FAV.indexOf(r.mint)>=0,d=r.dt||{},dp=d.dp||{};
-  $("tk-head").innerHTML='<div class="tk-id">'+ring(r.score)+'<div><div class="tk-sym">'+esc(r.sym)+' <span class="stamp s-'+r.status+'">'+esc(stName(r.status))+'</span></div>'+
+  $("tk-head").innerHTML='<div class="tk-id">'+ring(curScore(r))+'<div><div class="tk-sym">'+esc(r.sym)+' <span class="stamp s-'+r.status+'">'+esc(stName(r.status))+'</span></div>'+
     '<button type="button" class="tk-mint" data-copy="'+esc(r.mint)+'" title="'+T("copy")+'">'+esc(short(r.mint))+' ⧉</button><div class="m">'+T("tk_seen")+': '+tago(r.ts)+'</div></div></div>'+
     '<div class="tk-kpi">'+kpi(T("tk_price"),fmtPrice(r.price))+kpi(T("liq"),usd(r.liq))+kpi(T("mcap"),r.mcap?usd(r.mcap):"-")+kpi(T("tk_vol"),r.vol!=null?usd(r.vol):"-")+
-    kpi(T("age"),age(r.age_h))+kpi(T("mom"),r.mom==null?"-":r.mom)+kpi(T("tk_top10"),(r.top10!=null?Math.round(r.top10):dp.top10!=null?Math.round(dp.top10):"-")+((r.top10!=null||dp.top10!=null)?"%":""))+'</div>'+
+    kpi(T("age"),age(r.age_h))+kpi(T("tk_top10"),(r.top10!=null?Math.round(r.top10):dp.top10!=null?Math.round(dp.top10):"-")+((r.top10!=null||dp.top10!=null)?"%":""))+'</div>'+
     '<div class="tk-act"><a class="btn" target="_blank" rel="noopener" href="https://t.me/TreytuAiBot">'+T("analyze")+'</a>'+
     '<a class="chip" target="_blank" rel="noopener" href="https://dexscreener.com/solana/'+encodeURIComponent(r.mint)+'">'+T("tk_dex")+' ↗</a>'+
     '<a class="chip" target="_blank" rel="noopener" href="https://solscan.io/token/'+encodeURIComponent(r.mint)+'">'+T("tk_solscan")+' ↗</a>'+
