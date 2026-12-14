@@ -76,6 +76,55 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 h2{font-size:20px;margin:22px 0 8px;letter-spacing:-.01em}
 footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid var(--line);margin-top:26px}
 @media(max-width:720px){.hero{grid-template-columns:1fr;gap:18px}.rh{grid-template-columns:1fr auto 46px;grid-template-areas:"who stamp ring" "fig fig fig"}.rh>.who{grid-area:who}.rh>.stamp{grid-area:stamp}.rh>.ring{grid-area:ring}.rh>.fig{grid-area:fig;justify-content:space-between}.fig span{align-items:flex-start}.lrow{grid-template-columns:104px 1fr}.top{gap:8px;flex-wrap:wrap}.logo{font-size:17px;gap:8px}.logo img{width:30px;height:30px}.lang{flex-shrink:0}.lang button{padding:5px 8px}.cta{flex-shrink:0;padding:8px 10px;font-size:13px}}
+/* ---- premium dokunuslar ---- */
+body{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%),radial-gradient(900px 420px at -10% 0%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+.ledger,.card,.row{box-shadow:0 1px 0 color-mix(in srgb,var(--text) 6%,transparent),0 8px 24px -14px rgba(0,0,0,.45)}
+.row{transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.row:hover{transform:translateY(-1px);box-shadow:0 1px 0 color-mix(in srgb,var(--text) 8%,transparent),0 14px 30px -14px rgba(0,0,0,.55)}
+.rh{position:relative}.rh:after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:22px;opacity:.55;transition:opacity .14s,transform .14s}
+.row:hover .rh:after{opacity:1;transform:translate(3px,-50%)}
+.rh{padding-right:30px}
+.tabs{backdrop-filter:saturate(1.4) blur(8px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.cta,.rd a.btn,.tk-act .btn{transition:filter .14s,transform .14s}.cta:hover,.tk-act .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+body.noscroll{overflow:hidden}
+/* ---- token paneli ---- */
+.tk{position:fixed;inset:0;z-index:50;background:rgba(4,9,14,.62);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;opacity:0;transition:opacity .18s ease}
+.tk.in{opacity:1}.tk[hidden]{display:none}
+.tk-box{position:relative;width:100%;max-width:880px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);transform:translateY(14px) scale(.985);transition:transform .2s cubic-bezier(.2,.9,.3,1.1);overflow:hidden}
+.tk.in .tk-box{transform:none}
+.tk-top{padding:18px 20px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,transparent),transparent);border-bottom:1px solid var(--line)}
+#tk-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:20px;line-height:1;z-index:2}
+#tk-close:hover{border-color:var(--brand)}
+.tk-id{display:flex;gap:16px;align-items:center;padding-right:40px}
+.ring.big{width:74px;height:74px;flex-shrink:0}.ring.big b{width:60px;height:60px;font-size:24px;letter-spacing:-.02em}
+.tk-sym{font-size:26px;font-weight:850;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tk-sym .stamp{font-size:11px;transform:rotate(-3deg)}
+.tk-mint{background:none;border:0;padding:0;color:var(--mute);font-family:ui-monospace,Menlo,monospace;font-size:12.5px}.tk-mint:hover{color:var(--brand)}
+.tk-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:14px 0 12px}
+.kp{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px}.kp span{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.kp b{font-size:15.5px}
+.tk-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk-act .btn{background:var(--brand);color:var(--onbrand);font-weight:750;border-radius:8px;padding:8px 14px;text-decoration:none}
+.tk-act .chip,.rpbar .chip{text-decoration:none;padding:7px 11px;border-radius:8px}.tk-act .chip:hover,.rpbar .chip:hover{border-color:var(--brand)}
+#tk-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:0;background:var(--card);z-index:1}#tk-tabs::-webkit-scrollbar{display:none}
+#tk-tabs button{background:var(--bg);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;white-space:nowrap;transition:all .14s}
+#tk-tabs button:hover{color:var(--text);border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+#tk-tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+#tk-body{padding:16px 20px 22px;min-height:260px;font-size:14px;color:var(--text)}
+#tk-body .m{margin:4px 0 10px}
+.tk-fade{animation:tkf .22s ease both}@keyframes tkf{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tk,.tk-box,.row,.tk-fade{transition:none;animation:none}}
+.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:6px 0 12px}
+.xc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.xc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.xc-h span{color:var(--mute);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.xc-h b{font-size:22px;letter-spacing:-.02em}.xc-h small{color:var(--mute);font-size:13px;font-weight:600}
+.bar2.lg{height:9px}.bar2 i{transition:width .5s ease}
+.lost{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.chip.neg{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}.chip.neg b{color:var(--bad)}
+ul.fl{margin:6px 0;padding-left:18px}ul.fl li{margin:3px 0}
+.rpbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+pre.rp{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--text);max-height:60vh;overflow:auto;margin:0}
+.chartbox.tall{height:min(560px,62vh)}
+@media(max-width:720px){.tk{padding:0}.tk-box{border-radius:0;min-height:100vh;max-width:none}.tk-top{padding:16px 14px 12px}#tk-tabs{padding:10px 14px}#tk-body{padding:14px}
+.ring.big{width:60px;height:60px}.ring.big b{width:48px;height:48px;font-size:19px}.tk-sym{font-size:21px}.tk-kpi{grid-template-columns:repeat(3,1fr)}.rh:after{display:none}.rh{padding-right:14px}}
 </style>
 </head>
 <body>
@@ -135,6 +184,12 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid
   </div>
   <p class="note" style="margin-top:14px"><b data-i="lim"></b> <span data-i="lim_t"></span></p>
 </div>
+<div class="tk" id="tk" hidden role="dialog" aria-modal="true" aria-label="Token"><div class="tk-box">
+<button type="button" id="tk-close" aria-label="Close">×</button>
+<div class="tk-top" id="tk-head"></div>
+<div id="tk-tabs" role="tablist"><button type="button" data-tk="ov" data-i="tk_ov"></button><button type="button" data-tk="xr" data-i="tk_xr"></button><button type="button" data-tk="wh" data-i="tk_wh"></button><button type="button" data-tk="dp" data-i="tk_dp"></button><button type="button" data-tk="rp" data-i="tk_rp"></button><button type="button" data-tk="ch" data-i="tk_ch"></button></div>
+<div id="tk-body"></div>
+</div></div>
 <footer><span data-i="foot"></span> <a href="https://x.com/TreytuAi" target="_blank" rel="noopener">@TreytuAI</a> · <span id="upd"></span></footer>
 </div>
 <script>
@@ -208,7 +263,7 @@ function renderList(){
     box.innerHTML='<div class="empty">'+(isCA?T("notin")+'<br><br><a class="cta" target="_blank" rel="noopener" href="https://t.me/TreytuAiBot">'+T("analyze")+'</a>':T("none"))+'</div>';return}
   box.innerHTML=rows.slice(0,100).map(function(r,i){
     var f=(r.flags&&r.flags.length)?"<ul>"+r.flags.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":"<div>"+T("noflags")+"</div>";
-    return '<div class="row v-'+r.status+'" data-i2="'+i+'"><div class="rh"><div class="who"><div class="sym">'+esc(r.sym)+'</div><div class="sub">'+short(r.mint)+'</div></div>'+
+    return '<div class="row v-'+r.status+'" data-i2="'+i+'" data-m="'+esc(r.mint)+'"><div class="rh"><div class="who"><div class="sym">'+esc(r.sym)+'</div><div class="sub">'+short(r.mint)+'</div></div>'+
       '<span class="ring" style="--p:'+(+r.score||0)+';--c:'+scol(r.score)+'"><b>'+r.score+'</b></span>'+
       '<span class="stamp s-'+r.status+'">'+esc(stName(r.status))+'</span>'+
       '<div class="fig"><span>'+T("mom")+'<b>'+(r.mom==null?"-":r.mom)+'</b></span><span>'+T("liq")+'<b>'+usd(r.liq)+'</b></span>'+(r.mcap?'<span>'+T("mcap")+'<b>'+usd(r.mcap)+'</b></span>':'')+'<span>'+T("age")+'<b>'+age(r.age_h)+'</b></span></div></div>'+
@@ -323,18 +378,97 @@ document.addEventListener("click",function(e){
   if(t.closest&&t.closest("#theme")){var cur=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",cur);try{localStorage.setItem("theme",cur)}catch(x){}themeIcon();return}
   var tb=t.closest&&t.closest("#tabs button");if(tb){show(tb.getAttribute("data-t"));return}
   var sg=t.closest&&t.closest("#fs button");if(sg){fs=sg.getAttribute("data-v");document.querySelectorAll("#fs button").forEach(function(b){b.classList.toggle("on",b===sg)});renderList();return}
-  var go=t.closest&&t.closest("[data-go]");if(go){e.preventDefault();var gm=go.getAttribute("data-go");fs="ALL";document.querySelectorAll("#fs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")==="ALL")});$("q").value=gm;show("list");renderList();var fr=document.querySelector("#list .row");if(fr)fr.classList.add("open");window.scrollTo(0,0);return}
+  var go=t.closest&&t.closest("[data-go]");if(go){e.preventDefault();var gm=go.getAttribute("data-go");fs="ALL";document.querySelectorAll("#fs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")==="ALL")});$("q").value=gm;show("list");renderList();var fr=document.querySelector("#list .row");if(!openToken(gm)&&fr)fr.classList.add("open");window.scrollTo(0,0);return}
   var sb=t.closest&&t.closest(".subt button");if(sb){var rd=sb.closest(".rd"),k=sb.getAttribute("data-sub");
     rd.querySelectorAll(".subt button").forEach(function(b){b.classList.toggle("on",b===sb)});
     rd.querySelectorAll(".pane").forEach(function(p){p.hidden=p.getAttribute("data-pane")!==k});
     if(k==="ch")loadChart(rd.querySelector(".chartbox"));return}
   var fv=t.closest&&t.closest("[data-fav]");if(fv){var m=fv.getAttribute("data-fav"),ix=FAV.indexOf(m);if(ix>=0)FAV.splice(ix,1);else FAV.push(m);favSave();var op=fv.closest(".row");renderList();if(op){var k=document.querySelector('[data-fav="'+m.replace(/[^A-Za-z0-9]/g,"")+'"]');if(k&&k.closest(".row"))k.closest(".row").classList.add("open")}return}
   var cp=t.closest&&t.closest("[data-copy]");if(cp){try{navigator.clipboard.writeText(cp.getAttribute("data-copy"))}catch(x){}return}
-  var rh=t.closest&&t.closest(".rh");if(rh&&!(t.closest("a"))){rh.parentNode.classList.toggle("open")}
+  var rh=t.closest&&t.closest(".rh");if(rh&&!(t.closest("a"))){var mm=rh.parentNode.getAttribute("data-m");if(!(mm&&openToken(mm)))rh.parentNode.classList.toggle("open")}
 });
+/* ---- Token paneli (premium): Ozet / X-Ray / Whale Intel / Derin Analiz / Tam Rapor / Grafik ---- */
+var TKX={en:{tk_ov:"Overview",tk_xr:"X-Ray",tk_wh:"Whale Intel",tk_dp:"Deep Analysis",tk_rp:"Full Report",tk_ch:"Chart",
+tk_price:"Price",tk_vol:"Volume 24h",tk_top10:"Top 10 holders",tk_close:"Close",tk_share:"Copy link",tk_copied:"Copied",
+tk_sec:"Security",tk_mkt:"Market",tk_fir:"Momentum",tk_total:"Safety score",tk_lost:"Where points were lost",tk_full:"Full marks on every check.",
+tk_xr_s:"How the score is built: every check, the points it earned and the maximum.",tk_xr_none:"Score breakdown is being prepared for this token.",
+tk_rp_load:"Loading report...",tk_rp_none:"Full report is being prepared. The bot writes it during its deep scan, usually within a few hours.",
+tk_rp_note:"The bot's complete report (Turkish, as sent on Telegram). Automated data, not financial advice.",tk_rp_copy:"Copy report",
+tk_open:"Open",tk_solscan:"Solscan",tk_dex:"DexScreener",tk_seen:"Last scan",tk_verdict:"Verdict"},
+tr:{tk_ov:"Özet",tk_xr:"X-Ray",tk_wh:"Whale Intel",tk_dp:"Derin Analiz",tk_rp:"Tam Rapor",tk_ch:"Grafik",
+tk_price:"Fiyat",tk_vol:"Hacim 24s",tk_top10:"İlk 10 holder",tk_close:"Kapat",tk_share:"Linki kopyala",tk_copied:"Kopyalandı",
+tk_sec:"Güvenlik",tk_mkt:"Piyasa",tk_fir:"Momentum",tk_total:"Güvenlik skoru",tk_lost:"Puan kaybettiren kontroller",tk_full:"Tüm kontrollerden tam puan.",
+tk_xr_s:"Skor nasıl oluştu: her kontrol, aldığı puan ve en yüksek puan.",tk_xr_none:"Bu token için puan dökümü hazırlanıyor.",
+tk_rp_load:"Rapor yükleniyor...",tk_rp_none:"Tam rapor hazırlanıyor. Bot bunu derin taramada yazar, genelde birkaç saat içinde.",
+tk_rp_note:"Botun Telegram'da verdiği tam rapor. Otomatik veridir, yatırım tavsiyesi değildir.",tk_rp_copy:"Raporu kopyala",
+tk_open:"Aç",tk_solscan:"Solscan",tk_dex:"DexScreener",tk_seen:"Son tarama",tk_verdict:"Karar"}};
+(function(){for(var L in TKX)for(var k in TKX[L])D[L][k]=TKX[L][k]})();
+var REP=null,REP_ST=0,TK=null,TKT="ov";
+function fmtPrice(p){if(p==null||!isFinite(p))return"-";if(p>=1)return"$"+(+p).toFixed(p>=100?2:4);
+  var s=(+p).toPrecision(4);if(s.indexOf("e")>0)s=(+p).toFixed(12).replace(/0+$/,"");return"$"+s}
+function sum2(o){var g=0,m=0;for(var k in (o||{})){g+=+o[k][0]||0;m+=+o[k][1]||0}return[g,m]}
+function ring(v,size){v=+v||0;return'<span class="ring big" style="--p:'+v+';--c:'+scol(v)+'"><b>'+v+'</b></span>'}
+function catCard(name,o){var s=sum2(o);if(!s[1])return"";var p=Math.round(s[0]/s[1]*100);
+  return'<div class="xc"><div class="xc-h"><span>'+name+'</span><b>'+s[0]+'<small>/'+s[1]+'</small></b></div><div class="bar2 lg"><i style="width:'+p+'%;background:'+bcol(s[0],s[1])+'"></i></div></div>'}
+function xrayPane(r){var d=r.dt;if(!d||!(d.sec||d.mkt))return'<p class="m">'+T("tk_xr_none")+'</p>';
+  var all=[].concat(Object.keys(d.sec||{}).map(function(k){return[k,d.sec[k]]}),Object.keys(d.mkt||{}).map(function(k){return[k,d.mkt[k]]}));
+  var lost=all.filter(function(x){return(+x[1][0])<(+x[1][1])}).sort(function(a,b){return(b[1][1]-b[1][0])-(a[1][1]-a[1][0])});
+  var h='<p class="m">'+T("tk_xr_s")+'</p><div class="xg">'+catCard(T("tk_sec"),d.sec)+catCard(T("tk_mkt"),d.mkt)+catCard(T("tk_fir"),d.fir)+'</div>';
+  h+='<div class="grp">'+T("tk_lost")+'</div>'+(lost.length?'<div class="lost">'+lost.map(function(x){return'<span class="chip neg">'+esc(nm(x[0]))+' <b>-'+(x[1][1]-x[1][0])+'</b></span>'}).join("")+'</div>':'<p class="m">'+T("tk_full")+'</p>');
+  h+=bars(d.sec,T("dp_sec"))+bars(d.mkt,T("dp_mkt"))+bars(d.fir,T("dp_fir"));
+  return h+'<p class="m">'+T("dp_note")+(d.light?' '+T("dp_light"):'')+'</p>'}
+function ovPane(r){var fl=(lang==="tr"&&r.dt&&r.dt.fl_tr&&r.dt.fl_tr.length)?r.dt.fl_tr:(r.dt&&r.dt.fl_en&&r.dt.fl_en.length&&lang!=="tr")?r.dt.fl_en:(r.flags||[]);
+  var d=r.dt||{},h='';
+  if(d.sec||d.mkt)h+='<div class="xg">'+catCard(T("tk_sec"),d.sec)+catCard(T("tk_mkt"),d.mkt)+catCard(T("tk_fir"),d.fir)+'</div>';
+  if(d.wh&&d.wh.heat)h+='<p><b>'+T("sb_wh")+':</b> <span class="heat h-'+esc(d.wh.heat)+'">'+esc(T("heat_"+d.wh.heat))+'</span></p>';
+  h+='<div class="grp">'+T("flags")+'</div>'+(fl.length?'<ul class="fl">'+fl.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':'<p class="m">'+T("noflags")+'</p>');
+  return h}
+function repPane(r){
+  if(REP===null){if(!REP_ST){REP_ST=1;fetch(STATS_URL.replace("stats.json","reports.json")+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){REP=j||{};if(TK&&TKT==="rp")tkBody()}).catch(function(){REP={};if(TK&&TKT==="rp")tkBody()})}
+    return'<p class="m">'+T("tk_rp_load")+'</p>'}
+  var x=REP[r.mint];if(!x||!x.tr)return'<p class="m">'+T("tk_rp_none")+'</p>';
+  return'<p class="m">'+T("tk_rp_note")+' · '+T("tk_seen")+': '+tago(x.ts)+'</p><div class="rpbar"><button type="button" class="chip" data-copyrep="1">'+T("tk_rp_copy")+'</button></div><pre class="rp">'+esc(x.tr)+'</pre>'}
+function tkBody(){if(!TK)return;var r=TK,b=$("tk-body"),h="";
+  if(TKT==="ov")h=ovPane(r);else if(TKT==="xr")h=xrayPane(r);else if(TKT==="wh")h=whalePane(r);
+  else if(TKT==="dp")h=deepPane(r);else if(TKT==="rp")h=repPane(r);
+  else if(TKT==="ch")h='<div class="chartbox tall" data-mint="'+esc(r.mint)+'"></div><p class="m">'+T("ch_note")+' <a target="_blank" rel="noopener" href="https://dexscreener.com/solana/'+encodeURIComponent(r.mint)+'">DexScreener</a></p>';
+  b.innerHTML='<div class="tk-fade">'+h+'</div>';
+  if(TKT==="ch")loadChart(b.querySelector(".chartbox"));
+  document.querySelectorAll("#tk-tabs button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-tk")===TKT)})}
+function tkFind(m){var L=(S&&S.list)||[];for(var i=0;i<L.length;i++)if(L[i].mint===m)return L[i];return null}
+function openToken(m,tabk){var r=tkFind(m);if(!r)return false;TK=r;TKT=tabk||"ov";
+  var fav=FAV.indexOf(r.mint)>=0,d=r.dt||{},dp=d.dp||{};
+  $("tk-head").innerHTML='<div class="tk-id">'+ring(r.score)+'<div><div class="tk-sym">'+esc(r.sym)+' <span class="stamp s-'+r.status+'">'+esc(stName(r.status))+'</span></div>'+
+    '<button type="button" class="tk-mint" data-copy="'+esc(r.mint)+'" title="'+T("copy")+'">'+esc(short(r.mint))+' ⧉</button><div class="m">'+T("tk_seen")+': '+tago(r.ts)+'</div></div></div>'+
+    '<div class="tk-kpi">'+kpi(T("tk_price"),fmtPrice(r.price))+kpi(T("liq"),usd(r.liq))+kpi(T("mcap"),r.mcap?usd(r.mcap):"-")+kpi(T("tk_vol"),r.vol!=null?usd(r.vol):"-")+
+    kpi(T("age"),age(r.age_h))+kpi(T("mom"),r.mom==null?"-":r.mom)+kpi(T("tk_top10"),(r.top10!=null?Math.round(r.top10):dp.top10!=null?Math.round(dp.top10):"-")+((r.top10!=null||dp.top10!=null)?"%":""))+'</div>'+
+    '<div class="tk-act"><a class="btn" target="_blank" rel="noopener" href="https://t.me/TreytuAiBot">'+T("analyze")+'</a>'+
+    '<a class="chip" target="_blank" rel="noopener" href="https://dexscreener.com/solana/'+encodeURIComponent(r.mint)+'">'+T("tk_dex")+' ↗</a>'+
+    '<a class="chip" target="_blank" rel="noopener" href="https://solscan.io/token/'+encodeURIComponent(r.mint)+'">'+T("tk_solscan")+' ↗</a>'+
+    '<button type="button" class="chip" data-share="1">'+T("tk_share")+'</button>'+
+    '<button type="button" class="chip" data-tkfav="'+esc(r.mint)+'">'+(fav?T("fav_del"):T("fav_add"))+'</button></div>';
+  $("tk").hidden=false;document.body.classList.add("noscroll");
+  requestAnimationFrame(function(){$("tk").classList.add("in")});
+  try{if(location.hash!=="#"+r.mint)history.replaceState(null,"","#"+r.mint)}catch(x){}
+  tkBody();var c=$("tk-close");if(c)c.focus();return true}
+function kpi(k,v){return'<div class="kp"><span>'+k+'</span><b>'+v+'</b></div>'}
+function closeToken(){if(!TK)return;TK=null;var o=$("tk");o.classList.remove("in");document.body.classList.remove("noscroll");
+  setTimeout(function(){if(!TK)o.hidden=true},180);try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
+function hashOpen(){var m=(location.hash||"").replace(/^#/,"");if(m.length>=32&&m.length<=44&&S&&S.list){if(!openToken(m)){fs="ALL";$("q").value=m;show("list");renderList()}}}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest("[data-lang]")&&TK){var _m=TK.mint,_k=TKT;setTimeout(function(){openToken(_m,_k)},0)}
+  if(t.closest("#tk-close")||t===$("tk")){closeToken();return}
+  var tt=t.closest("#tk-tabs button");if(tt){TKT=tt.getAttribute("data-tk");tkBody();return}
+  if(t.closest("[data-share]")&&TK){var u=location.href.split("#")[0]+"#"+TK.mint,bb=t.closest("[data-share]");try{navigator.clipboard.writeText(u);bb.textContent=T("tk_copied")}catch(x){}return}
+  if(t.closest("[data-copyrep]")&&TK&&REP&&REP[TK.mint]){try{navigator.clipboard.writeText(REP[TK.mint].tr);t.closest("[data-copyrep]").textContent=T("tk_copied")}catch(x){}return}
+  var fv=t.closest("[data-tkfav]");if(fv&&TK){var m=TK.mint,ix=FAV.indexOf(m);if(ix>=0)FAV.splice(ix,1);else FAV.push(m);favSave();fv.textContent=FAV.indexOf(m)>=0?T("fav_del"):T("fav_add");renderList();return}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeToken()});
+window.addEventListener("hashchange",function(){if(!location.hash)closeToken();else hashOpen()});
+
 ["q","fl","fm","so"].forEach(function(id){$(id).addEventListener("input",renderList);$(id).addEventListener("change",renderList)});
 applyI();renderAll();
-fetch((STATS_URL||"stats.json")+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S=j;renderAll()}).catch(function(){renderAll()});
+fetch((STATS_URL||"stats.json")+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S=j;renderAll();hashOpen()}).catch(function(){renderAll()});
 })();
 </script>
 </body>
