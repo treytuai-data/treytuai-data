@@ -230,6 +230,23 @@ h2 .cnt{display:inline-block;font-size:13px;background:var(--brand);color:var(--
 .fact{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 @media(max-width:860px){.wcols{grid-template-columns:1fr}}
 @media(max-width:720px){.bellp{position:fixed;left:4vw;right:4vw;top:64px;width:auto}}
+
+.pulse{display:grid;grid-template-columns:1.15fr repeat(3,.8fr) 1.6fr;gap:10px;margin:2px 0 6px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.pc .pl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;white-space:nowrap}
+.pc .pv{font-size:22px;font-weight:850;line-height:1.2;margin-top:2px;white-space:nowrap}
+.pc .ps{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv.ok{color:var(--acc)}.pv.wt{color:var(--warn)}.pv.no{color:var(--bad)}
+.live .pv{display:flex;align-items:center;gap:8px;font-size:18px}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pd 1.8s infinite;flex:none}
+.pdot.wt{background:var(--warn);animation:none}.pdot.no{background:var(--bad);animation:none}
+@keyframes pd{0%{box-shadow:0 0 0 0 rgba(60,203,162,.55)}70%{box-shadow:0 0 0 9px rgba(60,203,162,0)}100%{box-shadow:0 0 0 0 rgba(60,203,162,0)}}
+@media (prefers-reduced-motion:reduce){.pdot{animation:none}}
+.rk .ps{white-space:normal}.rk .pv{display:flex;align-items:baseline;gap:8px}.rk .pv small{font-size:13px;font-weight:750}
+.rbar{position:relative;height:8px;border-radius:6px;margin:6px 0 3px;background:linear-gradient(90deg,var(--bad),var(--warn) 45%,var(--acc))}
+.rbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--text);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+@media(max-width:860px){.pulse{grid-template-columns:repeat(3,1fr)}.pulse .live,.pulse .rk{grid-column:span 3}}
+@media(max-width:420px){.pc .pv{font-size:19px}.pc{padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -242,12 +259,12 @@ h2 .cnt{display:inline-block;font-size:13px;background:var(--brand);color:var(--
   <div class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="tr">TR</button></div>
   <a class="cta" href="https://t.me/TreytuAiBot" target="_blank" rel="noopener" data-i="cta"></a>
 </header>
+<div class="pulse" id="pulse" aria-live="polite"></div>
 <section class="hero" id="hero">
   <div>
     <h1 data-i="h1"></h1>
     <p data-i="hp"></p>
     <div class="find"><input id="q" type="search" data-ph="ph" autocomplete="off" spellcheck="false"></div>
-    <p class="today today2"><span data-i="lg_scan"></span> <b id="cp">-</b> <span data-i="passed"></span> · <b id="cw">-</b> <span data-i="watching"></span></p>
   </div>
 </section>
 <div class="tabs" id="tabs">
@@ -680,10 +697,37 @@ function renderPaper(){
   el.innerHTML=h}
 function pkc(k,v,c){return'<div class="card pk-c"><div class="lab">'+k+'</div><div class="pk-v '+c+'">'+v+'</div></div>'}
 
+
+var PLX={en:{pl_live:"Live · last scan",pl_late:"Delayed · last scan",pl_down:"Paused · last scan",pl_m:"{n} min ago",pl_h:"{n} h ago",pl_n:"{n} tokens checked",
+ pl_pass:"Passed",pl_watch:"Watching",pl_rej:"Rejected",pl_24:"last 24h",pl_risk:"Risk appetite",
+ XFEAR:"Extreme fear",FEAR:"Fear",NEUTRAL:"Neutral",GREED:"Greed",XGREED:"Extreme greed",
+ pl_rs:"{u}% rose in 6h · median 24h {m}%",pl_prev:"6h ago: {p}",pl_wait:"collecting data…"},
+tr:{pl_live:"Canlı · son tarama",pl_late:"Gecikmeli · son tarama",pl_down:"Durdu · son tarama",pl_m:"{n} dk önce",pl_h:"{n} sa önce",pl_n:"{n} coin incelendi",
+ pl_pass:"Geçen",pl_watch:"İzlemede",pl_rej:"Geçmeyen",pl_24:"son 24 saat",pl_risk:"Risk iştahı",
+ XFEAR:"Aşırı korku",FEAR:"Korku",NEUTRAL:"Nötr",GREED:"İştahlı",XGREED:"Aşırı iştahlı",
+ pl_rs:"%{u}'i 6 saatte yükseldi · medyan 24s %{m}",pl_prev:"6 saat önce: {p}",pl_wait:"veri toplanıyor…"}};
+function PT(k,o){var t=(PLX[lang]||PLX.en)[k]||PLX.en[k]||k;if(o)for(var x in o)t=t.split("{"+x+"}").join(o[x]);return t}
+function renderPulse(){
+  var el=$("pulse");if(!el)return;var c=S&&S.counts24||{},L=S&&S.live||{},R=S&&S.risk;
+  var age=L.scan_ts?Math.max(0,(Date.now()/1000-L.scan_ts)/60):null;
+  var st=age==null?"no":age<30?"ok":age<120?"wt":"no";
+  var ago=age==null?"-":age<90?PT("pl_m",{n:Math.round(age)}):PT("pl_h",{n:Math.round(age/60)});
+  var h='<div class="pc live"><div class="pl">'+PT("pl_"+(st=="ok"?"live":st=="wt"?"late":"down"))+'</div><div class="pv"><span class="pdot '+(st=="ok"?"":st)+'"></span>'+esc(ago)+'</div>'+
+   '<div class="ps">'+(L.an!=null?PT("pl_n",{n:L.an}):"")+'</div></div>';
+  [["LISTED","pass","ok"],["WATCH","watch","wt"],["REJECTED","rej","no"]].forEach(function(a){
+   h+='<div class="pc"><div class="pl">'+PT("pl_"+a[1])+'</div><div class="pv '+a[2]+'">'+(c[a[0]]==null?"-":c[a[0]])+'</div><div class="ps">'+PT("pl_24")+'</div></div>'});
+  if(R&&R.score!=null){
+   var col=R.score<45?"no":R.score<55?"wt":"ok";
+   h+='<div class="pc rk"><div class="pl">'+PT("pl_risk")+'</div><div class="pv '+col+'">'+R.score+'<small>'+esc(PT(R.label))+'</small></div>'+
+    '<div class="rbar"><i style="left:'+Math.max(1,Math.min(99,R.score))+'%"></i></div><div class="ps">'+esc(PT("pl_rs",{u:R.up6,m:(R.med24>0?"+":"")+R.med24}))+
+    (R.prev6!=null?' · '+esc(PT("pl_prev",{p:R.prev6})):'')+'</div></div>';
+  }else h+='<div class="pc rk"><div class="pl">'+PT("pl_risk")+'</div><div class="pv">-</div><div class="ps">'+PT("pl_wait")+'</div></div>';
+  el.innerHTML=h}
+setInterval(function(){try{renderPulse()}catch(x){}},30000);
 function renderAll(){
-  var c=S&&S.counts24||{};$("cp").textContent=c.LISTED==null?"-":c.LISTED;$("cw").textContent=c.WATCH==null?"-":c.WATCH;
+  
   $("upd").textContent=S&&S.updated?T("updated")+": "+S.updated:"";
-  themeIcon();idx();renderList();renderFav();renderOpp();renderSmart();renderRadar();renderPaper();bellUpd()}
+  themeIcon();renderPulse();idx();renderList();renderFav();renderOpp();renderSmart();renderRadar();renderPaper();bellUpd()}
 function renderRadar(){
   var el=$("radar"),R=S&&S.radar,h='<h2>'+T("rd_h")+'</h2><p class="m">'+T("rd_s")+'</p>';
   if(!R||!R.length){el.innerHTML=h+'<div class="card empty">'+T("rd_none")+'</div>';return}
